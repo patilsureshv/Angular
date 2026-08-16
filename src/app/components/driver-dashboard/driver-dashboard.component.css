@@ -1,0 +1,293 @@
+.driver-dashboard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #121212;
+  color: #fff;
+}
+
+.driver-bar {
+  height: 72px;
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid #333;
+}
+
+.status-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #de1135;
+}
+
+.status-indicator.online {
+  background-color: #0e8345;
+}
+
+.status-label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.toggle-btn {
+  padding: 8px 18px;
+  background-color: #276ef1;
+  color: #fff;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.toggle-btn.online-btn {
+  background-color: #333;
+  color: #de1135;
+}
+
+.earnings-summary {
+  text-align: right;
+}
+
+.earnings-title {
+  font-size: 11px;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.earnings-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0e8345;
+}
+
+.driver-main {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offline-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-card {
+  background-color: #1e1e1e;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.power-icon {
+  font-size: 48px;
+  color: #555;
+}
+
+.go-online-btn {
+  background-color: #276ef1;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.online-radar-view {
+  text-align: center;
+}
+
+.radar-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sonar-wave {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: rgba(39, 110, 241, 0.2);
+  animation: sonar 2s infinite ease-out;
+}
+
+@keyframes sonar {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.radar-center {
+  font-size: 40px;
+  color: #276ef1;
+  margin-top: -80px;
+}
+
+.dispatch-overlay {
+  position: absolute;
+  bottom: 40px;
+  z-index: 100;
+}
+
+.dispatch-card {
+  background-color: #1e1e1e;
+  border: 2px solid #276ef1;
+  border-radius: 20px;
+  padding: 24px;
+  width: 380px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dispatch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dispatch-badge {
+  background-color: #276ef1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.fare-highlight {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+}
+
+.dispatch-locations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #2a2a2a;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.loc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+}
+
+.dot.pickup-dot {
+  background-color: #276ef1;
+  border-radius: 50%;
+}
+
+.dot.dropoff-dot {
+  background-color: #fff;
+}
+
+.loc-label {
+  font-size: 10px;
+  color: #aaa;
+}
+
+.loc-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dispatch-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.decline-btn {
+  flex: 1;
+  padding: 14px;
+  background-color: #333;
+  color: #aaa;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.accept-btn {
+  flex: 2;
+  padding: 14px;
+  background-color: #0e8345;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.navigation-panel {
+  width: 100%;
+  height: 100%;
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.nav-header {
+  padding: 16px 24px;
+  background-color: #0e8345;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-arrow {
+  font-size: 24px;
+}
+
+.nav-map-sim {
+  flex: 1;
+}
+
+.nav-footer {
+  padding: 20px 24px;
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pax-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.complete-btn {
+  background-color: #276ef1;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+}

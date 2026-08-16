@@ -1,0 +1,102 @@
+<div class="driver-dashboard">
+
+  <!-- Header Control Bar -->
+  <div class="driver-bar">
+    <div class="status-toggle-wrapper">
+      <span class="status-indicator" [class.online]="isOnline"></span>
+      <span class="status-label">{{ isOnline ? 'You are ONLINE' : 'You are OFFLINE' }}</span>
+      <button class="toggle-btn" [class.online-btn]="isOnline" (click)="toggleOnline()">
+        {{ isOnline ? 'Go Offline' : 'Go Online' }}
+      </button>
+    </div>
+
+    <div class="earnings-summary">
+      <div class="earnings-title">Today's Earnings</div>
+      <div class="earnings-value">${{ earnings.toFixed(2) }}</div>
+    </div>
+  </div>
+
+  <!-- Main Driver View -->
+  <div class="driver-main">
+
+    <!-- Offline Banner -->
+    <div *ngIf="!isOnline" class="offline-placeholder">
+      <div class="placeholder-card">
+        <i class="fa-solid fa-power-off power-icon"></i>
+        <h3>Go Online to Start Receiving Dispatch Requests</h3>
+        <p>Turn on drive mode to accept ride requests in your area and earn money on your own schedule.</p>
+        <button class="go-online-btn" (click)="toggleOnline()">Go Online</button>
+      </div>
+    </div>
+
+    <!-- Online Searching Radar View -->
+    <div *ngIf="isOnline && !incomingRide" class="online-radar-view">
+      <div class="radar-box">
+        <div class="sonar-wave"></div>
+        <i class="fa-solid fa-compass radar-center"></i>
+        <h3>Finding Trips Near You...</h3>
+        <p>Stay in high demand areas (Downtown SF, SoMa) for faster dispatches.</p>
+      </div>
+    </div>
+
+    <!-- Incoming Ride Request Dispatch Card -->
+    <div *ngIf="isOnline && incomingRide && incomingRide.status === 'SEARCHING'" class="dispatch-overlay">
+      <div class="dispatch-card">
+        <div class="dispatch-header">
+          <span class="dispatch-badge">NEW RIDE REQUEST</span>
+          <span class="dispatch-timer"><i class="fa-solid fa-clock"></i> 15s</span>
+        </div>
+
+        <div class="fare-highlight">${{ incomingRide.finalFare }}</div>
+
+        <div class="dispatch-locations">
+          <div class="loc-item">
+            <span class="dot pickup-dot"></span>
+            <div>
+              <div class="loc-label">PICKUP</div>
+              <div class="loc-name">{{ incomingRide.pickup.name }}</div>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="dot dropoff-dot"></span>
+            <div>
+              <div class="loc-label">DROPOFF</div>
+              <div class="loc-name">{{ incomingRide.dropoff.name }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dispatch-actions">
+          <button class="decline-btn" (click)="declineRide()">Decline</button>
+          <button class="accept-btn" (click)="acceptRide()">Accept Ride</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Navigation / Ride In Progress -->
+    <div *ngIf="isOnline && incomingRide && incomingRide.status === 'IN_PROGRESS'" class="navigation-panel">
+      <div class="nav-card">
+        <div class="nav-header">
+          <i class="fa-solid fa-location-arrow nav-arrow"></i>
+          <div>
+            <h3>Navigating to Destination</h3>
+            <p>{{ incomingRide.dropoff.name }}</p>
+          </div>
+        </div>
+
+        <div class="nav-map-sim">
+          <app-map [pickupLocation]="incomingRide.pickup" [dropoffLocation]="incomingRide.dropoff"></app-map>
+        </div>
+
+        <div class="nav-footer">
+          <div class="pax-info">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>Rider: <strong>Alex Smith</strong> (4.9 ★)</span>
+          </div>
+          <button class="complete-btn" (click)="finishRide()">Complete Trip (${{ incomingRide.finalFare }})</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

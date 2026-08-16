@@ -1,0 +1,88 @@
+<div class="map-container">
+  <svg class="city-map-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+    <!-- Map Background / Water / Grid -->
+    <rect x="0" y="0" width="1000" height="600" fill="#242f3e"></rect>
+
+    <!-- Water Body (Bay Area simulation) -->
+    <path d="M 0 0 L 200 0 C 180 100, 220 200, 180 300 C 150 400, 100 500, 0 600 Z" fill="#17263c"></path>
+
+    <!-- Roads Grid -->
+    <g stroke="#38414e" stroke-width="8" stroke-linecap="round">
+      <!-- Main Highways -->
+      <line x1="100" y1="200" x2="900" y2="200"></line>
+      <line x1="100" y1="400" x2="900" y2="400"></line>
+      <line x1="300" y1="50" x2="300" y2="550"></line>
+      <line x1="600" y1="50" x2="600" y2="550"></line>
+      <line x1="800" y1="50" x2="800" y2="550"></line>
+
+      <!-- Diagonal Connectors -->
+      <line x1="200" y1="100" x2="850" y2="500" stroke="#485363" stroke-width="6"></line>
+      <line x1="250" y1="500" x2="750" y2="100" stroke="#485363" stroke-width="6"></line>
+    </g>
+
+    <!-- Minor Streets -->
+    <g stroke="#2c3848" stroke-width="3">
+      <line x1="100" y1="120" x2="900" y2="120"></line>
+      <line x1="100" y1="280" x2="900" y2="280"></line>
+      <line x1="100" y1="480" x2="900" y2="480"></line>
+      <line x1="200" y1="50" x2="200" y2="550"></line>
+      <line x1="450" y1="50" x2="450" y2="550"></line>
+      <line x1="700" y1="50" x2="700" y2="550"></line>
+    </g>
+
+    <!-- Parks / Landmarks -->
+    <rect x="100" y="250" x2="180" y2="350" width="80" height="100" rx="10" fill="#1b4233" opacity="0.8"></rect>
+    <rect x="500" y="100" width="120" height="70" rx="8" fill="#1b4233" opacity="0.8"></rect>
+
+    <!-- Preset Location Landmarks -->
+    <g *ngFor="let loc of locations">
+      <circle [attr.cx]="loc.x" [attr.cy]="loc.y" r="5" fill="#506175" opacity="0.7"></circle>
+      <text [attr.x]="loc.x + 8" [attr.y]="loc.y + 4" fill="#8d99ae" font-size="10" font-weight="500">
+        {{ loc.name }}
+      </text>
+    </g>
+
+    <!-- Active Route Line -->
+    <g *ngIf="getRoutePathD()">
+      <!-- Glow Underlay -->
+      <path [attr.d]="getRoutePathD()" stroke="#276ef1" stroke-width="8" fill="none" opacity="0.3" stroke-linecap="round"></path>
+      <!-- Main Route Polyline -->
+      <path [attr.d]="getRoutePathD()" stroke="#276ef1" stroke-width="4" fill="none" stroke-dasharray="8 4" class="animated-route"></path>
+    </g>
+
+    <!-- Nearby Available Cars (Idle state) -->
+    <g *ngIf="!currentRide">
+      <g *ngFor="let car of nearbyDrivers" class="idle-car">
+        <circle [attr.cx]="car.x" [attr.cy]="car.y" r="12" fill="#000000" stroke="#ffffff" stroke-width="2"></circle>
+        <path [attr.d]="'M ' + (car.x - 4) + ' ' + car.y + ' L ' + (car.x + 4) + ' ' + car.y + ' L ' + car.x + ' ' + (car.y - 6) + ' Z'" fill="#276ef1"></path>
+      </g>
+    </g>
+
+    <!-- Pickup Marker Pin -->
+    <g *ngIf="pickupLocation" [attr.transform]="'translate(' + pickupLocation.x + ',' + pickupLocation.y + ')'">
+      <circle r="18" fill="#000000" opacity="0.2"></circle>
+      <circle r="8" fill="#000000" stroke="#ffffff" stroke-width="3"></circle>
+      <circle r="3" fill="#ffffff"></circle>
+      <text x="-20" y="-16" fill="#ffffff" font-size="12" font-weight="700" class="map-label">PICKUP</text>
+    </g>
+
+    <!-- Dropoff Marker Pin -->
+    <g *ngIf="dropoffLocation" [attr.transform]="'translate(' + dropoffLocation.x + ',' + dropoffLocation.y + ')'">
+      <rect x="-7" y="-7" width="14" height="14" fill="#276ef1" stroke="#ffffff" stroke-width="2"></rect>
+      <text x="-25" y="-16" fill="#276ef1" font-size="12" font-weight="700" class="map-label">DROP-OFF</text>
+    </g>
+
+    <!-- Active Ride Vehicle Movement -->
+    <g *ngIf="currentRide && currentRide.status !== 'IDLE' && currentRide.status !== 'CANCELLED'"
+       [attr.transform]="'translate(' + getDriverPosition().x + ',' + getDriverPosition().y + ')'" class="moving-vehicle">
+      <circle r="16" fill="#276ef1" opacity="0.3" class="pulse-ring"></circle>
+      <circle r="12" fill="#000000" stroke="#276ef1" stroke-width="3"></circle>
+      <circle r="6" fill="#276ef1"></circle>
+    </g>
+  </svg>
+
+  <!-- Overlay Controls / Map Controls -->
+  <div class="map-overlay-badge">
+    <i class="fa-solid fa-location-crosshairs"></i> San Francisco Bay Area
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="app-container">
+  <!-- Header / Navigation -->
+  <header class="uber-navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <span class="brand-logo">Uber</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn" [class.active]="activeTab === 'ride'" (click)="setTab('ride')">
+          <i class="fa-solid fa-car"></i> Ride
+        </button>
+        <button class="nav-btn" [class.active]="activeTab === 'driver'" (click)="setTab('driver')">
+          <i class="fa-solid fa-steering-wheel"></i> Drive Mode
+        </button>
+        <button class="nav-btn" [class.active]="activeTab === 'wallet'" (click)="setTab('wallet')">
+          <i class="fa-solid fa-wallet"></i> Wallet
+        </button>
+        <button class="nav-btn" [class.active]="activeTab === 'history'" (click)="setTab('history')">
+          <i class="fa-solid fa-clock-history"></i> Activity
+        </button>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <div class="user-badge">
+        <i class="fa-solid fa-user"></i>
+        <span>User</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Router Container -->
+  <main class="main-content">
+    <div *ngIf="activeTab === 'ride'" class="tab-view">
+      <app-booking></app-booking>
+    </div>
+
+    <div *ngIf="activeTab === 'driver'" class="tab-view">
+      <app-driver-dashboard></app-driver-dashboard>
+    </div>
+
+    <div *ngIf="activeTab === 'wallet'" class="tab-view">
+      <app-wallet></app-wallet>
+    </div>
+
+    <div *ngIf="activeTab === 'history'" class="tab-view">
+      <app-history></app-history>
+    </div>
+  </main>
+</div>
