@@ -1,0 +1,13 @@
+(node:327381) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:327381) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(node:327381) [DEP0111] DeprecationWarning: Access to process.binding('http_parser') is deprecated.
+
+chunk {main} main.js, main.js.map (main) 243 kB [initial] [rendered]
+chunk {polyfills} polyfills.js, polyfills.js.map (polyfills) 139 kB [initial] [rendered]
+chunk {runtime} runtime.js, runtime.js.map (runtime) 6.15 kB [entry] [rendered]
+chunk {styles} styles.js, styles.js.map (styles) 13.2 kB [initial] [rendered]
+chunk {vendor} vendor.js, vendor.js.map (vendor) 3.02 MB [initial] [rendered]
+Date: 2026-08-16T03:21:51.107Z - Hash: 6e20d9bb30b50e00ed74 - Time: 6034ms
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+: Compiled successfully.

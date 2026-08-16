@@ -1,0 +1,63 @@
+<div class="history-container">
+  <div class="history-header">
+    <h2>Activity & Trip History</h2>
+  </div>
+
+  <div class="history-list">
+    <div *ngFor="let ride of history" class="history-card" (click)="viewReceipt(ride)">
+      <div class="card-left">
+        <div class="icon-circle">
+          <i class="fa-solid fa-car"></i>
+        </div>
+        <div class="trip-info">
+          <div class="trip-route">{{ ride.pickupName }} → {{ ride.dropoffName }}</div>
+          <div class="trip-meta">{{ ride.date | date:'short' }} • {{ ride.rideType }} • {{ ride.driverName }}</div>
+        </div>
+      </div>
+      <div class="card-right">
+        <div class="trip-fare">${{ ride.fare }}</div>
+        <span class="status-tag" [class.cancelled]="ride.status === 'Cancelled'">{{ ride.status }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Detail Modal -->
+  <div *ngIf="selectedRide" class="receipt-backdrop" (click)="closeReceipt()">
+    <div class="receipt-card" (click)="$event.stopPropagation()">
+      <div class="receipt-header">
+        <span class="receipt-logo">Uber</span>
+        <div class="receipt-date">{{ selectedRide.date | date:'medium' }}</div>
+      </div>
+
+      <div class="receipt-body">
+        <h3>Trip Receipt #{{ selectedRide.id }}</h3>
+
+        <div class="receipt-row">
+          <span>Pickup</span>
+          <strong>{{ selectedRide.pickupName }}</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Dropoff</span>
+          <strong>{{ selectedRide.dropoffName }}</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Driver</span>
+          <strong>{{ selectedRide.driverName }}</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Option</span>
+          <strong>{{ selectedRide.rideType }}</strong>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-row total-row">
+          <span>Total Charged</span>
+          <strong>${{ selectedRide.fare }}</strong>
+        </div>
+      </div>
+
+      <button class="close-receipt-btn" (click)="closeReceipt()">Close Receipt</button>
+    </div>
+  </div>
+</div>

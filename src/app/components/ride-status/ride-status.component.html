@@ -1,0 +1,146 @@
+<div class="ride-status-panel" *ngIf="currentRide">
+
+  <!-- SEARCHING FOR DRIVER STATE -->
+  <div *ngIf="currentRide.status === 'SEARCHING'" class="status-card searching-card">
+    <div class="spinner-container">
+      <div class="radar-pulse"></div>
+      <i class="fa-solid fa-car-side radar-icon"></i>
+    </div>
+    <h3>Connecting to a nearby driver...</h3>
+    <p class="sub-text">Matching you with the closest {{ currentRide.selectedOption.name }} driver.</p>
+    <button class="cancel-btn" (click)="cancelRide()">Cancel Request</button>
+  </div>
+
+  <!-- DRIVER ACCEPTED / ARRIVING STATE -->
+  <div *ngIf="currentRide.status === 'DRIVER_ACCEPTED' || currentRide.status === 'DRIVER_ARRIVING'" class="status-card arriving-card">
+    <div class="eta-header">
+      <div class="eta-time">3 mins</div>
+      <div class="eta-label">Driver is on the way</div>
+    </div>
+
+    <!-- Driver Card Info -->
+    <div *ngIf="currentRide.driver" class="driver-card">
+      <div class="driver-header">
+        <img [src]="currentRide.driver.photoUrl" [alt]="currentRide.driver.name" class="driver-photo" />
+        <div class="driver-meta">
+          <h4 class="driver-name">{{ currentRide.driver.name }}</h4>
+          <div class="driver-rating">
+            <i class="fa-solid fa-star"></i> {{ currentRide.driver.rating }} ({{ currentRide.driver.totalTrips }} rides)
+          </div>
+        </div>
+        <div class="car-badge">
+          <span class="plate-number">{{ currentRide.driver.licensePlate }}</span>
+          <span class="car-model">{{ currentRide.driver.vehicleModel }}</span>
+        </div>
+      </div>
+
+      <div class="driver-contact">
+        <a class="contact-btn" href="tel:{{ currentRide.driver.phone }}">
+          <i class="fa-solid fa-phone"></i> Call
+        </a>
+        <button class="contact-btn">
+          <i class="fa-solid fa-message"></i> Message
+        </button>
+      </div>
+    </div>
+
+    <div class="trip-details">
+      <div class="detail-row">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Pickup: <strong>{{ currentRide.pickup.name }}</strong></span>
+      </div>
+      <div class="detail-row">
+        <i class="fa-solid fa-flag-checkered"></i>
+        <span>Dropoff: <strong>{{ currentRide.dropoff.name }}</strong></span>
+      </div>
+    </div>
+
+    <button class="cancel-btn" (click)="cancelRide()">Cancel Ride</button>
+  </div>
+
+  <!-- TRIP IN PROGRESS STATE -->
+  <div *ngIf="currentRide.status === 'IN_PROGRESS'" class="status-card in-progress-card">
+    <div class="progress-header">
+      <h3>On the way to destination</h3>
+      <span class="live-tag"><span class="red-dot"></span> LIVE TRIP</span>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar" [style.width.%]="currentRide.progressPercentage"></div>
+    </div>
+
+    <div class="trip-summary">
+      <div class="summary-item">
+        <span class="summary-label">Destination</span>
+        <span class="summary-val">{{ currentRide.dropoff.name }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Total Fare</span>
+        <span class="summary-val">${{ currentRide.finalFare }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="currentRide.driver" class="driver-mini">
+      <img [src]="currentRide.driver.photoUrl" class="mini-photo" />
+      <div>
+        <div class="mini-name">{{ currentRide.driver.name }}</div>
+        <div class="mini-car">{{ currentRide.driver.vehicleModel }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRIP COMPLETED STATE & RATING -->
+  <div *ngIf="currentRide.status === 'COMPLETED'" class="status-card completed-card">
+    <div *ngIf="!ratingSubmitted" class="rating-box">
+      <div class="check-circle">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3>You've arrived!</h3>
+      <p class="receipt-fare">Total Charged: <strong>${{ currentRide.finalFare }}</strong></p>
+
+      <div class="rating-stars">
+        <p>How was your ride with {{ currentRide.driver?.name }}?</p>
+        <div class="stars-row">
+          <i *ngFor="let star of [1,2,3,4,5]"
+             class="fa-star"
+             [ngClass]="star <= selectedRating ? 'fa-solid active-star' : 'fa-regular'"
+             (click)="setRating(star)"></i>
+        </div>
+      </div>
+
+      <div class="tip-section">
+        <p>Add a tip for {{ currentRide.driver?.name }}</p>
+        <div class="tip-options">
+          <button *ngFor="let tip of [0, 2, 5, 10]"
+                  class="tip-btn"
+                  [class.selected]="selectedTip === tip"
+                  (click)="setTip(tip)">
+            {{ tip === 0 ? 'No Tip' : '$' + tip }}
+          </button>
+        </div>
+      </div>
+
+      <button class="submit-feedback-btn" (click)="submitFeedback()">Submit Rating & Tip</button>
+    </div>
+
+    <div *ngIf="ratingSubmitted" class="thankyou-box">
+      <div class="check-circle gold">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Thank you for rating!</h3>
+      <p>Your feedback helps keep Uber safe and reliable.</p>
+      <button class="done-btn" (click)="resetRide()">Book Another Ride</button>
+    </div>
+  </div>
+
+  <!-- CANCELLED STATE -->
+  <div *ngIf="currentRide.status === 'CANCELLED'" class="status-card cancelled-card">
+    <div class="cancel-icon">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+    <h3>Ride Cancelled</h3>
+    <p>Your ride request was cancelled. No charge was incurred.</p>
+    <button class="done-btn" (click)="resetRide()">Back to Booking</button>
+  </div>
+
+</div>

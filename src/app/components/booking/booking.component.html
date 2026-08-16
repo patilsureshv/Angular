@@ -1,0 +1,164 @@
+<div class="booking-layout">
+  <!-- Left Side: Interactive Ride Form Panel -->
+  <div class="booking-sidebar">
+    <div class="sidebar-header">
+      <h2>Get a ride</h2>
+    </div>
+
+    <!-- Active Ride Status Modal Overlay when ride is in progress -->
+    <div *ngIf="currentRide" class="active-ride-wrapper">
+      <app-ride-status></app-ride-status>
+    </div>
+
+    <!-- Ride Request Controls (shown when idle) -->
+    <div *ngIf="!currentRide" class="booking-form">
+
+      <!-- Pickup & Destination Inputs -->
+      <div class="location-inputs">
+        <div class="input-line"></div>
+
+        <!-- Pickup Input -->
+        <div class="input-group">
+          <span class="input-icon pickup-dot"></span>
+          <input
+            type="text"
+            placeholder="Add a pickup location"
+            [(ngModel)]="pickupSearch"
+            (focus)="showPickupDropdown = true"
+            (blur)="hidePickupDropdownWithDelay()"
+          />
+          <!-- Pickup Autocomplete Dropdown -->
+          <div *ngIf="showPickupDropdown" class="autocomplete-dropdown">
+            <div
+              *ngFor="let loc of filteredPickupLocations"
+              class="dropdown-item"
+              (mousedown)="selectPickup(loc)"
+            >
+              <i class="fa-solid fa-location-dot item-icon"></i>
+              <div class="item-text">
+                <div class="item-title">{{ loc.name }}</div>
+                <div class="item-sub">{{ loc.address }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap Button -->
+        <button class="swap-btn" (click)="swapLocations()" title="Swap Pickup and Dropoff">
+          <i class="fa-solid fa-arrow-down-up-across-line"></i>
+        </button>
+
+        <!-- Dropoff Input -->
+        <div class="input-group">
+          <span class="input-icon dropoff-square"></span>
+          <input
+            type="text"
+            placeholder="Enter destination"
+            [(ngModel)]="dropoffSearch"
+            (focus)="showDropoffDropdown = true"
+            (blur)="hideDropoffDropdownWithDelay()"
+          />
+          <!-- Dropoff Autocomplete Dropdown -->
+          <div *ngIf="showDropoffDropdown" class="autocomplete-dropdown">
+            <div
+              *ngFor="let loc of filteredDropoffLocations"
+              class="dropdown-item"
+              (mousedown)="selectDropoff(loc)"
+            >
+              <i class="fa-solid fa-location-dot item-icon"></i>
+              <div class="item-text">
+                <div class="item-title">{{ loc.name }}</div>
+                <div class="item-sub">{{ loc.address }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ride Tier Options Selection -->
+      <div class="ride-options-section">
+        <h3 class="section-title">Available Options</h3>
+        <div class="options-list">
+          <div
+            *ngFor="let opt of rideOptions"
+            class="option-card"
+            [class.selected]="selectedOption?.id === opt.id"
+            (click)="selectOption(opt)"
+          >
+            <div class="opt-left">
+              <div class="opt-icon-badge">
+                <i class="fa-solid" [ngClass]="opt.icon"></i>
+              </div>
+              <div class="opt-info">
+                <div class="opt-header">
+                  <span class="opt-name">{{ opt.name }}</span>
+                  <span class="opt-capacity"><i class="fa-solid fa-user"></i> {{ opt.capacity }}</span>
+                </div>
+                <div class="opt-sub">{{ opt.etaMinutes }} mins away • {{ opt.description }}</div>
+              </div>
+            </div>
+            <div class="opt-right">
+              <span class="opt-price">${{ getCalculatedFare(opt) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Code Section -->
+      <div class="promo-section">
+        <div class="promo-input-row">
+          <input type="text" placeholder="Promo code (e.g. UBER50)" [(ngModel)]="promoCode" />
+          <button class="apply-promo-btn" (click)="applyPromo()">Apply</button>
+        </div>
+        <div *ngIf="promoAppliedMessage" class="promo-msg success">{{ promoAppliedMessage }}</div>
+        <div *ngIf="promoErrorMessage" class="promo-msg error">{{ promoErrorMessage }}</div>
+      </div>
+
+      <!-- Payment Method Picker & Request Action -->
+      <div class="booking-footer">
+        <div class="payment-selector" (click)="showPaymentModal = true">
+          <div class="pay-info">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>{{ selectedPayment?.label }} ({{ selectedPayment?.details }})</span>
+          </div>
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+
+        <button class="request-btn" (click)="requestRide()">
+          Request {{ selectedOption?.name }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Side: Interactive City Map Component -->
+  <div class="booking-map-container">
+    <app-map [pickupLocation]="pickupLocation" [dropoffLocation]="dropoffLocation"></app-map>
+  </div>
+
+  <!-- Payment Modal Selector -->
+  <div *ngIf="showPaymentModal" class="modal-backdrop" (click)="showPaymentModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h3>Select Payment Method</h3>
+      <div class="payment-list">
+        <div
+          *ngFor="let pm of paymentMethods"
+          class="payment-item"
+          [class.selected]="selectedPayment?.id === pm.id"
+          (click)="selectPayment(pm)"
+        >
+          <div class="pm-left">
+            <i class="fa-solid fa-wallet"></i>
+            <div>
+              <div class="pm-label">{{ pm.label }}</div>
+              <div class="pm-details">{{ pm.details }}</div>
+            </div>
+          </div>
+          <i *ngIf="selectedPayment?.id === pm.id" class="fa-solid fa-check check-icon"></i>
+        </div>
+      </div>
+      <button class="close-modal-btn" (click)="showPaymentModal = false">Close</button>
+    </div>
+  </div>
+</div>

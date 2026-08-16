@@ -1,0 +1,41 @@
+<div class="wallet-container">
+  <div class="wallet-card-header">
+    <div class="balance-card">
+      <div class="card-top">
+        <span class="cash-label"><i class="fa-solid fa-coins"></i> Uber Cash Balance</span>
+        <span class="auto-refill-badge">Auto-Refill Off</span>
+      </div>
+      <div class="balance-amount">${{ balance.toFixed(2) }}</div>
+      <p class="balance-sub">Use Uber Cash for rides, eats, and bike rentals across the platform.</p>
+    </div>
+  </div>
+
+  <div class="wallet-actions-section">
+    <h3>Add Funds to Uber Cash</h3>
+    <div class="amount-buttons">
+      <button class="amount-btn" (click)="addCash(15)">+$15</button>
+      <button class="amount-btn" (click)="addCash(25)">+$25</button>
+      <button class="amount-btn" (click)="addCash(50)">+$50</button>
+      <button class="amount-btn" (click)="addCash(100)">+$100</button>
+    </div>
+    <div *ngIf="topupSuccessMsg" class="success-banner">{{ topupSuccessMsg }}</div>
+  </div>
+
+  <div class="payment-methods-section">
+    <h3>Payment Methods</h3>
+    <div class="pm-list">
+      <div *ngFor="let pm of paymentMethods" class="pm-card">
+        <div class="pm-left">
+          <div class="pm-icon-badge">
+            <i class="fa-solid" [ngClass]="pm.type === 'card' ? 'fa-credit-card' : pm.type === 'uber_cash' ? 'fa-wallet' : 'fa-brands fa-apple'"></i>
+          </div>
+          <div>
+            <div class="pm-title">{{ pm.label }}</div>
+            <div class="pm-sub">{{ pm.details }}</div>
+          </div>
+        </div>
+        <span *ngIf="pm.isDefault" class="default-badge">DEFAULT</span>
+      </div>
+    </div>
+  </div>
+</div>
